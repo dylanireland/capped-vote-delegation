@@ -1,0 +1,586 @@
+% Capped delegation of votes is better for the majority than free delegation. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Capped delegation of votes is better for the majority than free delegation}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\numberwithin{equation}{section}
+
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Capped delegation of votes]{Capped delegation of votes is better for the majority than free delegation}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{91B12, 60E15, 60C05, 05A20}
+\keywords{vote delegation, majority rule, liquid democracy, urn model, likelihood ratio order, log-concavity}
+
+\begin{document}
+
+\begin{abstract}
+In a vote between two alternatives, $m$ people hand their votes over to the voters, each to a voter chosen at random.
+Every voter favors alternative $A$ with probability $p>1/2$, independently, and the number of voters may be random. Under
+free delegation a voter can collect any number of votes. Under capped delegation a voter who has $c$ votes
+gets no more, and further votes go to the others. Gersbach, Mamageishvili and Schneider showed that both rules lower the
+probability that $A$ wins, and conjectured in 2021 that with a cap it is never smaller than without one. We prove this for
+all $m$ and $c$ and every distribution of the number of voters. The inequality holds already for fixed numbers $k>l$ of
+voters on the two sides, and we determine when it is strict. The proof passes from one rule to the other one vote at a time
+and replaces the votes by independent Poisson processes. What remains is that in a nearly tied vote the voters of the
+smaller side are more likely to have reached the cap. This follows from the likelihood ratio order and a comparison of
+binomial coefficients. The formulas used so far to compute the effect of a cap belong to simplified rules, for which the
+inequality is immediate. Whether a smaller cap is always at least as good for the majority remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Three rules}
+
+Some voters decide between two alternatives $A$ and $B$ by majority. Every voter favors $A$ with probability $p$ and $B$ with
+probability $1-p$, independently of the others. We speak of $A$-voters and $B$-voters. The number of voters may be random: it
+is $i$ with probability $F(i)$, where $F$ can be any probability distribution on $\{0,1,2,\dots\}$. There are also $m\ge1$
+delegators, who have one vote each but do not want to vote. Gersbach, Mamageishvili and Schneider \cite{GMS} compare three
+rules for their votes.
+
+Under \emph{conventional voting} the delegators abstain, and every voter has one vote. Under \emph{free delegation} every
+delegator hands the vote over to a voter. The delegators do not know what the voters favor, so this voter is chosen uniformly
+at random, independently of the other choices. Under \emph{capped delegation} no voter may have more than $c$ votes, their own
+vote included. Here $c\ge1$ is a given number, the cap. The delegated votes are handed over one after the other. For each of
+them voters are drawn uniformly at random until one comes up who has fewer than $c$ votes, and this voter gets the vote. When
+all voters have $c$ votes, the remaining delegated votes are lost.
+
+In the end all voters cast all the votes they have, and the alternative with more votes wins. A tie, which includes the case
+$i=0$, is decided by a fair coin. Let $P(p)$, $P(p,m)$ and $P_c(p,m)$ be the probabilities that $A$ wins under the three rules.
+For fixed numbers $k$ of $A$-voters and $l$ of $B$-voters we write $G(k,l,m)$ and $G_c(k,l,m)$ for the probabilities that $A$
+wins under free and under capped delegation. Thus
+\begin{equation}\label{eq:P}
+  P_c(p,m)=\sum_{i=0}^\infty F(i)\sum_{k=0}^i\binom ik p^k(1-p)^{i-k}\,G_c(k,i-k,m),
+\end{equation}
+and without the index $c$ this is a formula for $P(p,m)$. Under free delegation the number $h$ of delegated votes that go to
+$A$-voters has a binomial distribution, so that for $k+l\ge1$
+\begin{equation}\label{eq:G}
+  G(k,l,m)=\sum_{h=0}^m\binom mh\Bigl(\frac k{k+l}\Bigr)^h\Bigl(\frac l{k+l}\Bigr)^{m-h}g(k+h,l+m-h),
+\end{equation}
+where $g(a,b)$ is $1$, $\frac12$ or $0$ for $a>b$, $a=b$ or $a<b$. For $G_c$ we do not have such a formula, because the chance that
+a vote goes to an $A$-voter depends on how many voters on either side have reached the cap.
+
+\subsection{An example}
+
+Let there be two $A$-voters and one $B$-voter. For $m=2$ and free delegation, $B$ wins only if both votes go to the $B$-voter.
+This has probability $\frac19$, so $G(2,1,2)=\frac89$. With the cap $c=2$ the two votes go to two different voters. Then the
+$A$-voters have at least three of the five votes, and $G_2(2,1,2)=1$. Table~\ref{tab:three} lists more values.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccccccc}
+\toprule
+$m$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$\\
+\midrule
+free & $5/6$ & $8/9$ & $23/27$ & $8/9$ & $212/243$ & $656/729$ & $1948/2187$\\
+$c=5$ & $5/6$ & $8/9$ & $23/27$ & $8/9$ & $212/243$ & $656/729$ & $3995/4374$\\
+$c=4$ & $5/6$ & $8/9$ & $23/27$ & $8/9$ & $145/162$ & $1$ & $1$\\
+$c=3$ & $5/6$ & $8/9$ & $47/54$ & $1$ & $1$ & $1$ & $1$\\
+$c=2$ & $5/6$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$\\
+\bottomrule
+\end{tabular}
+\caption{The probabilities $G(2,1,m)$ and $G_c(2,1,m)$ that two $A$-voters win against one $B$-voter.}
+\label{tab:three}
+\end{table}
+
+In every column the numbers grow from top to bottom or stay the same. A cap $c>m$ has no influence, because no voter can get
+more than $m+1$ votes. The entry for $m=c=4$ shows that a cap $c\le m$ can be without influence on the result too: a voter who
+has reached four of the seven votes wins in any case.
+
+\subsection{The conjecture}
+
+In \cite{GMS} it is shown that for $p>\frac12$ delegation lowers the probability that $A$ wins, both without a cap and with a
+cap $c>1$ \cite[Theorems 1 and 2]{GMS}, apart from degenerate cases such as a single voter. So delegation helps the alternative
+that is less likely to win. The authors expect that a cap makes the harm for the majority smaller.
+
+\begin{conjecture}[Gersbach, Mamageishvili and Schneider {\cite[Conjecture 1]{GMS}}]\label{conj:GMS}
+$P(p,m)\leq P_c(p,m)$ for any $m\geq1$, $c\geq1$ and $p>0.5$.
+\end{conjecture}
+
+They note that both sides are equal for $c>m$, and for $m=1$ and $c>1$, and that $P_1(p,m)=P(p)$, so that the case $c=1$ is known.
+The first two versions of the preprint \cite{GMS} state the inequality as a theorem. It is a conjecture in the third version and
+in the thesis of Schneider \cite[Conjecture 3.1]{Schneider}, where Chapter 3 is a later version of the same text. A version
+without proofs appeared as \cite{GMSmarble}. The later paper \cite{GSS} studies voters with different weights.
+
+In this paper $P_c$ always belongs to the rule that we have described, which \cite{GMS} explains in words and in Algorithm 1. The
+formulas and the numerical values for $P_c$ in \cite{GMS} and \cite{Schneider} belong to simplified rules, which limit only the
+total number of votes of each side and not the number of votes of a single voter. For these rules the inequality is immediate, see
+Section~\ref{sec:simple}.
+
+\subsection{The result}
+
+\begin{theorem}\label{thm:main}
+Let $k>l\ge0$, $m\ge1$ and $c\ge1$ be integers. Then $G_c(k,l,m)\ge G(k,l,m)$. The inequality is strict if and only if
+\begin{equation}\label{eq:strict}
+  l\ge1,\qquad m\ge c,\qquad m\ge k-l\qquad\text{and}\qquad m+k-l\ge2(c-1).
+\end{equation}
+\end{theorem}
+
+So a cap never harms the larger side. This implies the conjecture.
+
+\begin{corollary}\label{cor:random}
+Let $m,c\ge1$ and $\frac12\le p\le1$. Then $P(p,m)\le P_c(p,m)$ for every distribution $F$ of the number of voters. In
+particular, Conjecture~\ref{conj:GMS} is true. If $\frac12<p<1$ and $F(i)>0$ for some odd $i\ge m+2$, then the inequality is
+strict if and only if $c\le m$.
+\end{corollary}
+
+The condition on $F$ holds for every Poisson distribution, for example. Together with \cite[Propositions 2 and 3]{GMS} the
+corollary also proves two statements that are derived from the conjecture in \cite[Section 4.3]{GMS}: for $p>\frac12$ and a fixed
+$c$, $P_c(p,m)$ tends to $1$ if the number of voters has a Poisson distribution whose mean tends to infinity, even if $m$ depends on
+the mean, and for a fixed $F$ it tends to $P(p)$ if $m$ tends to infinity.
+
+\subsection{The idea of the proof}
+
+Fix $k$ $A$-voters and $l<k$ $B$-voters, and pass from free to capped delegation one vote at a time: let the first $t$ votes
+obey the cap, let the others be free, and compare $t$ with $t+1$. Only one vote is treated differently, and it matters only if
+the numbers of the other votes of the two sides are equal or differ by one. The cap takes this vote away from the voters who are
+full, that is, who have $c$ votes already. This is good for the side that has fewer full voters in proportion to its size. If
+the two sides have almost the same number of votes, then the voters of the smaller side have more votes on the average, and one
+expects that a larger part of them is full. What has to be proved is that this is true on the average over all $t$. For this
+purpose we let the votes arrive at the times of independent Poisson processes, one for every voter. Then the voters become
+independent, and we can fix the number of full voters. What is left is an inequality for sums of independent random variables. It
+follows from the likelihood ratio order (Lemma~\ref{lem:compare}) and an inequality between binomial coefficients
+(Lemma~\ref{lem:weights}).
+
+\section{Random numbers of voters, and simplified rules}\label{sec:simple}
+
+\subsection{From fixed to random numbers of voters}
+
+We derive Corollary~\ref{cor:random} from Theorem~\ref{thm:main}. If the names of the two alternatives are exchanged, the rules
+stay the same. So $G(l,k,m)=1-G(k,l,m)$ and $G_c(l,k,m)=1-G_c(k,l,m)$, and for $k=l$ all these probabilities are $\frac12$. With
+$\Delta(k,l)=G_c(k,l,m)-G(k,l,m)$ we get from \eqref{eq:P}
+\begin{equation}\label{eq:sym}
+  P_c(p,m)-P(p,m)=\sum_{i=0}^\infty F(i)\sum_{k>i/2}\binom ik\bigl(p^k(1-p)^{i-k}-p^{i-k}(1-p)^k\bigr)\,\Delta(k,i-k).
+\end{equation}
+For $p\ge\frac12$ and $k>i/2$ the difference in parentheses is not negative, and $\Delta(k,i-k)\ge0$ by Theorem~\ref{thm:main}.
+This proves the inequality.
+
+Let $\frac12<p<1$. Then the difference in parentheses is positive. If $c>m$, then no voter has $c$ votes before the last vote is
+handed over, so both rules are the same. Let $c\le m$, and let $i\ge m+2$ be odd with $F(i)>0$. Let $d$ be the odd one of the
+numbers $m$ and $m-1$, and put $k=(i+d)/2$ and $l=(i-d)/2$. Then $l\ge1$, $k-l=d\le m$ and $m+d\ge2m-1>2(c-1)$. So
+\eqref{eq:strict} holds, and the summand for $i$ and $k$ in \eqref{eq:sym} is positive. This completes the proof of the corollary.
+
+The inequality holds for every joint distribution of the numbers of $A$-voters and $B$-voters for which $k$ $A$-voters and $l$
+$B$-voters are at least as likely as $l$ $A$-voters and $k$ $B$-voters, for all $k>l$. Nothing else was used.
+
+\subsection{Two simplified rules}
+
+For computations the sources use simpler rules in place of the rule with the cap. Let $h$ be the number of delegated votes that
+go to the $A$-voters under free delegation, and let $a=k+h$ and $b=l+m-h$ be the total numbers of votes of the two sides. Under
+the cap they cannot be larger than $ck$ and $cl$. The first simplified rule, in \cite[Section 3]{GMS}, replaces them by
+$a'=\min\{a,ck\}$ and $b'=\min\{b,cl\}$. The second one, in \cite[Section 3.3]{Schneider}, gives the votes of one side above its
+limit to the other side, up to the limit of that side:
+\begin{align*}
+  a'&=ck,&b'&=\min\{a+b-ck,cl\}&&\text{if $a>ck$,}\\
+  a'&=\min\{a+b-cl,ck\},&b'&=cl&&\text{if $a\le ck$ and $b>cl$,}
+\end{align*}
+and otherwise nothing is changed. In both cases $h$ keeps its binomial distribution, and the probability that $A$ wins is given by
+\eqref{eq:G} with $g(a',b')$ in place of $g(a,b)$.
+
+These rules treat the voters of one side as a group, which is called a simplification in \cite{Schneider}, and their results
+differ from those of the rule itself. For $k=2$, $l=1$ and $m=c=2$ the first one gives $\frac{17}{18}$ in place of
+$G_2(2,1,2)=1$. Table~\ref{tab:poisson} shows the example of \cite[Table 1]{GMS}, with a new column for the rule itself. There
+the cap has a much larger effect than the simplified rule suggests: for $m=10$ it makes up for about one half of the loss of $A$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rcccc}
+\toprule
+ & conventional & free & simplified, $c=2$ & capped, $c=2$\\
+$m$ & $P(p)$ & $P(p,m)$ & \cite[Table 1]{GMS} & $P_2(p,m)$\\
+\midrule
+$1$ & $0.814130$ & $0.808443$ & $0.808443$ & $0.808443$\\
+$2$ & $0.814130$ & $0.804256$ & $0.804256$ & $0.804939$\\
+$5$ & $0.814130$ & $0.796578$ & $0.796616$ & $0.800739$\\
+$10$ & $0.814130$ & $0.791246$ & $0.792627$ & $0.802845$\\
+$300$ & $0.814130$ & $0.808516$ & $0.814130$ & $0.814130$\\
+\bottomrule
+\end{tabular}
+\caption{A Poisson number of voters with mean $20$, and $p=0.6$. All numbers are rounded.}
+\label{tab:poisson}
+\end{table}
+
+\begin{proposition}\label{prop:simple}
+Let $k>l\ge0$ and $m,c\ge1$. Under both simplified rules $A$ wins with at least the probability $G(k,l,m)$. Therefore the
+inequality of Conjecture~\ref{conj:GMS} is true for these rules too.
+\end{proposition}
+
+\begin{proof}
+We show that $g(a',b')\ge g(a,b)$ for every single value of $h$. This is clear if $a<b$, because then $g(a,b)=0$. Let $a\ge b$.
+Under the first rule $ck>cl$ gives $a'=\min\{a,ck\}\ge\min\{b,cl\}=b'$, and $a'>b'$ if $a>b$. Under the second rule we have
+$a'=ck>cl\ge b'$ if $a>ck$. If $a\le ck$ and $b>cl$, then $a+b-cl>a\ge b>cl$ and $ck>cl$, so that $a'>cl=b'$. Otherwise nothing is
+changed. The second statement follows as in the proof of the corollary, because the simplified rules, too, treat the two sides in
+the same way.
+\end{proof}
+
+\section{Log-concave variables and the likelihood ratio order}\label{sec:lr}
+
+All random variables in this section have integer values. By a value of a random variable we mean a number that it takes with
+positive probability. A random variable $C$ is called \emph{log-concave} if
+\begin{equation}\label{eq:lc}
+  \PP(C=a-d)\,\PP(C=b+d)\le\PP(C=a)\,\PP(C=b)\qquad\text{for all integers $a\le b$ and $d\ge0$.}
+\end{equation}
+This is true for constants. It is also true if $\PP(C=j)$ is proportional to $\theta^j/j!$ on an interval $J$ of nonnegative
+integers and $0$ outside $J$, for some $\theta>0$: if $a-d$ and $b+d$ are in $J$, then so are $a$ and $b$, and
+$(a-d)!\,(b+d)!\ge a!\,b!$. In particular, Poisson variables are log-concave.
+
+For random variables $X$ and $Y$ we write $X\preceq Y$ if
+\begin{equation}\label{eq:lr}
+  \PP(X=a)\,\PP(Y=b)\le\PP(X=b)\,\PP(Y=a)\qquad\text{for all integers $a\ge b$.}
+\end{equation}
+This is the \emph{likelihood ratio order}. It depends only on the distributions of $X$ and $Y$. The following facts are well
+known, see \cite{Karlin} and \cite[Section 1.C]{SS}. We include short proofs.
+
+\begin{lemma}\label{lem:lr}
+\begin{enumerate}
+\item[(a)] Let $C$ be log-concave and independent of $X$ and of $Y$. If $X\preceq Y$, then $C+X\preceq C+Y$.
+\item[(b)] The sum of two independent log-concave variables is log-concave.
+\item[(c)] If $x\le y$ for every value $x$ of $X$ and every value $y$ of $Y$, then $X\preceq Y$. In particular, $C\preceq C+V$ if
+$C$ is log-concave, $V\ge0$, and $C$ and $V$ are independent.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $c_j=\PP(C=j)$, $x_j=\PP(X=j)$ and $y_j=\PP(Y=j)$, let $a\ge b$, and let
+$\kappa(j,n)=c_{b-j}c_{a-n}-c_{a-j}c_{b-n}$. Then $\kappa(n,j)=-\kappa(j,n)$, and therefore
+\begin{align*}
+  \PP(C+X=b)\,\PP(C+Y=a)&-\PP(C+X=a)\,\PP(C+Y=b)\\
+  &=\sum_{j,n}x_jy_n\,\kappa(j,n)=\sum_{j<n}(x_jy_n-x_ny_j)\,\kappa(j,n).
+\end{align*}
+Let $j<n$. Then $x_ny_j\le x_jy_n$ by \eqref{eq:lr}. Among the four indices in $\kappa(j,n)$ the smallest one is $b-n$ and the
+largest one is $a-j$, and $(b-n)+(a-j)=(b-j)+(a-n)$. So $\kappa(j,n)\ge0$ by \eqref{eq:lc}.
+
+(b) For $d=1$ condition \eqref{eq:lc} says that $C\preceq C+1$, and the case $d=1$ implies \eqref{eq:lc} for all $d$ by
+induction. So $C$ is log-concave if and only if $C\preceq C+1$. If $C'$ is log-concave too and independent of $C$, then
+$C'\preceq C'+1$, and (a) gives $C+C'\preceq C+C'+1$.
+
+(c) Let $a\ge b$. The left side of \eqref{eq:lr} is $0$ unless $a$ is a value of $X$ and $b$ is a value of $Y$. In this case
+$a\le b$ by assumption, so $a=b$, and both sides are equal. The last statement follows from (a), since $0\preceq V$.
+\end{proof}
+
+To deal with votes that are nearly tied, let $\gamma(0)=1$, $\gamma(1)=\gamma(-1)=\frac12$, and $\gamma(n)=0$ for all other
+integers $n$. For independent random variables $X$ and $Y$ and an integer $N$ let
+\[
+  \Gamma_N(X,Y)=\sum_{a+b=N}\gamma(a-b)\,\PP(X=a)\,\PP(Y=b).
+\]
+This is $\PP(X=h)\,\PP(Y=h)$ if $N=2h$, and $\frac12\bigl(\PP(X=h)\,\PP(Y=h+1)+\PP(X=h+1)\,\PP(Y=h)\bigr)$ if $N=2h+1$.
+
+\begin{lemma}\label{lem:exchange}
+Let $X$, $Y$ and $U$ be independent, let $X\preceq Y$, and let $M$ be an integer that is larger than every value of $U$. Then
+$\Gamma_N(X+U,Y+M)\le\Gamma_N(X+M,Y+U)$ for all $N$.
+\end{lemma}
+
+\begin{proof}
+Both sides are averages over the values of $U$, so we can assume that $U$ is a constant. Let $e=M-U\ge1$ and $a=h-M$, where
+$N=2h$ or $N=2h+1$. For $N=2h$ the claim is $\PP(X=a+e)\,\PP(Y=a)\le\PP(X=a)\,\PP(Y=a+e)$, a case of \eqref{eq:lr}. For $N=2h+1$ it
+is
+\begin{align*}
+  \PP(X=a+e)\,\PP(Y=a+1)&+\PP(X=a+e+1)\,\PP(Y=a)\\
+  &\le\PP(X=a)\,\PP(Y=a+e+1)+\PP(X=a+1)\,\PP(Y=a+e).
+\end{align*}
+By \eqref{eq:lr} the first product on the left is at most the second one on the right, since $a+e\ge a+1$, and the second one on
+the left is at most the first one on the right.
+\end{proof}
+
+\section{One vote at a time}\label{sec:onevote}
+
+In Sections~\ref{sec:onevote} to~\ref{sec:full} and in Proposition~\ref{prop:positive} let $k>l\ge1$ and $c\ge2$, put $i=k+l$, and
+let $1\le m<i(c-1)$, so that no vote is lost. We come to the other cases, which are easy, at the end. Let $S$ be the set of the $k$
+$A$-voters and $T$ the set of the $l$ $B$-voters. A voter who has $c$ votes is called \emph{full}. A state $x$ gives for every voter
+$v$ the number $x_v\ge0$ of delegated votes that $v$ has received, and $|x|=\sum_vx_v$.
+
+For $0\le t\le m$ let $H_t$ be the probability that $B$ wins if the first $t$ delegated votes are handed over by the rule with the
+cap $c$ and the other $m-t$ votes by the rule of free delegation. So $H_0=1-G(k,l,m)$, $H_m=1-G_c(k,l,m)$, and
+\begin{equation}\label{eq:telescope}
+  G_c(k,l,m)-G(k,l,m)=\sum_{t=0}^{m-1}(H_t-H_{t+1}).
+\end{equation}
+The procedures for $t$ and for $t+1$ differ only in the vote number $t+1$. Let $x$ be the state after the first $t$ votes, let
+$f_S$ and $f_T$ be the numbers of full voters in $S$ and in $T$, and let $f=f_S+f_T$. Then $f<i$, because $t<i(c-1)$. Vote number
+$t+1$ goes to $T$ with probability $l/i$ if it is free, and with probability $(l-f_T)/(i-f)$ if it obeys the cap. The difference is
+\[
+  \frac li-\frac{l-f_T}{i-f}=\frac{if_T-lf}{i(i-f)}=\frac{kf_T-lf_S}{i(i-f)}.
+\]
+The votes after this one are free in both procedures, so they do not depend on its receiver. Let $D$ be the number of votes of $S$
+minus the number of votes of $T$ in the end, where vote number $t+1$ is not counted. If this vote goes to $T$, the final difference
+is $D-1$, and otherwise it is $D+1$. Since $B$ wins with probability $1$, $\frac12$ or $0$ if the final difference is negative, zero
+or positive, this probability is larger by $\gamma(D)$ in the first case. Hence
+\begin{equation}\label{eq:step}
+  H_t-H_{t+1}=\EE\Bigl[\frac{kf_T-lf_S}{i(i-f)}\,\gamma(D)\Bigr],
+\end{equation}
+where the expectation is over the state $x$ after $t$ votes with the cap and over $m-1-t$ free votes.
+
+\section{Independent voters}\label{sec:poisson}
+
+Classical urn problems become easier if the drawings are made at the times of independent Poisson processes \cite{Holst}. We do this
+for the votes before and for the votes after vote number $t+1$. For every voter $v$ let $\Pi_v$ and $\zeta_v$ be Poisson processes
+with rate $1$, all of them independent, and let $\xi_v(s)=\min\{\Pi_v(s),c-1\}$ for $s\ge0$. Let $\xi(s)$ and $\zeta(r)$ be the states
+with the entries $\xi_v(s)$ and $\zeta_v(r)$.
+
+\begin{lemma}\label{lem:poisson}
+\begin{enumerate}
+\item[(a)] Let $x$ be a state with $x_v\le c-1$ for all $v$ and $|x|<i(c-1)$, and let $f$ be the number of voters $v$ with
+$x_v=c-1$. The probability that $x$ is the state after $|x|$ votes with the cap $c$ is $(i-f)\int_0^\infty\PP(\xi(s)=x)\,ds$.
+\item[(b)] Let $z$ be a state. The probability that $z$ is the state after $|z|$ free votes is
+$i\int_0^\infty\PP(\zeta(r)=z)\,dr$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The process $\xi(s)$ begins with the state $0$. When it is in a state with $f<i$ full voters, each of the other $i-f$ voters
+gets the next vote with rate $1$, and the full voters get none. So the next vote comes after an exponential waiting time with mean
+$1/(i-f)$, and its receiver is uniformly distributed among the voters who are not full, independently of the waiting time and of
+the past. Hence $\xi$ passes through the states of the rule with the cap. In every step $|\xi|$ grows by $1$. So $\xi$ visits $x$ at
+most once, and it does so if and only if $x$ is the state after $|x|$ votes. It then stays in $x$ for a time with mean $1/(i-f)$.
+Therefore the expected total time in $x$, which is $\int_0^\infty\PP(\xi(s)=x)\,ds$, is the probability in question divided by $i-f$.
+The proof of (b) is the same, with no full voters.
+\end{proof}
+
+We insert this into \eqref{eq:step}, for the $t$ votes with the cap and for the $m-1-t$ free votes. The factors $i-f$ and $i$ cancel.
+When we sum over $t$, every pair of states $x$ and $z$ with $|x|+|z|=m-1$ appears once. So \eqref{eq:telescope} becomes
+\begin{equation}\label{eq:integral}
+  G_c(k,l,m)-G(k,l,m)=\int_0^\infty\!\!\int_0^\infty\EE\bigl[(kf_T-lf_S)\,\gamma(D);\ |\xi(s)|+|\zeta(r)|=m-1\bigr]\,ds\,dr.
+\end{equation}
+Here $\EE[Z;E]$ is the mean of $Z$ times the indicator of the event $E$, the numbers $f_S$ and $f_T$ count the voters in $S$ and in
+$T$ with $\xi_v(s)=c-1$, and
+\[
+  D=k-l+\sum_{v\in S}\bigl(\xi_v(s)+\zeta_v(r)\bigr)-\sum_{v\in T}\bigl(\xi_v(s)+\zeta_v(r)\bigr).
+\]
+States with $f=i$ do not occur, since then $|\xi(s)|=i(c-1)>m-1$. We shall show that the expectation in \eqref{eq:integral} is not
+negative for any $s,r>0$.
+
+\section{Full voters}\label{sec:full}
+
+Fix $s,r>0$, and call a voter $v$ full if $\xi_v(s)=c-1$. We split the expectation in \eqref{eq:integral} according to the number $f$
+of full voters. For $f=0$ the factor $kf_T-lf_S$ is $0$, and $f=i$ does not occur. So let $1\le f\le i-1$. The voters are full
+independently of each other, all with the same probability $\omega$. Let $y$ be the number of full voters in $T$. Then $f_T=y$,
+$f_S=f-y$ and $kf_T-lf_S=iy-lf$. For given $y$ there are $w(y)=\binom ly\binom k{f-y}$ possible sets of full voters, and $y$ runs
+through the set $R$ of the integers from $\max\{0,f-k\}$ to $\min\{f,l\}$. Given the set of full voters, the numbers $1+\xi_v(s)$ for
+the other voters $v$ are independent, and each of them is distributed like a variable $q$ with the values $1,\dots,c-1$ for which
+$\PP(q=j)$ is proportional to $s^{j-1}/(j-1)!$. By Section~\ref{sec:lr}, $q-1$ and $q$ are log-concave.
+
+Let $Q_n$ stand for the sum of $n$ independent copies of $q$, with $Q_0=0$, and $Z_\lambda$ for a Poisson variable with mean
+$\lambda$. Different terms of a sum are always meant to be independent. We count all votes except vote number $t+1$, and also the own
+votes of the voters. Then the total numbers of votes of $T$ and of $S$ are independent and are distributed like
+\begin{equation}\label{eq:TS}
+  T_y=cy+Q_{l-y}+Z_{lr}\qquad\text{and}\qquad S_y=c(f-y)+Q_{k-f+y}+Z_{kr}.
+\end{equation}
+Their sum is $N=i+m-1$ if $|\xi(s)|+|\zeta(r)|=m-1$, and $S_y-T_y=D$. So the part of the expectation in \eqref{eq:integral} that
+belongs to $f$ is $\omega^f(1-\omega)^{i-f}$ times
+\begin{equation}\label{eq:sum}
+  \Sigma_f=\sum_{y\in R}w(y)\,(iy-lf)\,\Gamma(y),\qquad\text{where}\quad\Gamma(y)=\Gamma_N(T_y,S_y).
+\end{equation}
+The factor $iy-lf$ is negative for small $y$ and positive for large $y$. So we need that $\Gamma(y)$ is, roughly speaking, larger for
+larger $y$.
+
+\begin{lemma}\label{lem:compare}
+Let $y,z\in R$ with $y<z$ and $y+z\le f$. Then $\Gamma(y)\le\Gamma(z)$.
+\end{lemma}
+
+\begin{proof}
+Put $b=f-z$, so that $b\ge y$, and let
+\[
+  X=cy+Q_{l-z}+Z_{lr},\qquad Y=cb+Q_{k-f+y}+Z_{kr},\qquad U=Q_{z-y},\qquad M=c(z-y)
+\]
+be independent. By \eqref{eq:TS} the variables $T_y$, $S_y$, $T_z$ and $S_z$ are distributed like $X+U$, $Y+M$, $X+M$ and $Y+U$: in $T$
+there are $z-y$ voters who are full for $z$ and not for $y$, and in $S$ it is the other way round. The values of $U$ are at most
+$(z-y)(c-1)<M$. So by Lemma~\ref{lem:exchange} it is enough to show that $X\preceq Y$.
+
+Let $n=(k-f+y)-(l-z)=(k-l)-(b-y)$. If $n\ge0$, then $Y$ is distributed like the sum of $X$ and an independent variable
+$c(b-y)+Q_n+Z_{(k-l)r}\ge0$. Since $X$ is log-concave by Lemma~\ref{lem:lr}(b), Lemma~\ref{lem:lr}(c) gives $X\preceq Y$. If $n<0$, let
+$C=cy+Q_{k-f+y}+Z_{lr}$, which is log-concave as well. Then $X$ is distributed like $C+Q_{-n}$ and $Y$ like $C+c(b-y)+Z_{(k-l)r}$. The
+values of $Q_{-n}$ are at most $-n(c-1)=\bigl((b-y)-(k-l)\bigr)(c-1)\le c(b-y)$. So $Q_{-n}\preceq c(b-y)+Z_{(k-l)r}$ by
+Lemma~\ref{lem:lr}(c), and $X\preceq Y$ by Lemma~\ref{lem:lr}(a).
+\end{proof}
+
+In the next lemma $\binom nj=0$ if $j<0$ or $j>n$. So $w(y)=\binom ly\binom k{f-y}$ is $0$ for all integers $y\notin R$.
+
+\begin{lemma}\label{lem:weights}
+For every integer $y$ let $W(y)=kl\binom{l-1}{y-1}\binom{k-1}{f-y}$.
+\begin{enumerate}
+\item[(a)] We have $w(y)\,(iy-lf)=W(y)-W(y+1)$ for all $y$, and $\sum_{y\in R}w(y)\,(iy-lf)=0$.
+\item[(b)] If $a$ is an integer with $1\le a\le f/2$, then $\sum_{y=a}^{f-a}w(y)\,(iy-lf)\ge0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) From $l\binom{l-1}{y-1}=y\binom ly$ and $k\binom{k-1}{f-y}=(k-f+y)\binom k{f-y}$ we get $W(y)=y(k-f+y)\,w(y)$, and from
+$l\binom{l-1}y=(l-y)\binom ly$ and $k\binom{k-1}{f-y-1}=(f-y)\binom k{f-y}$ we get $W(y+1)=(l-y)(f-y)\,w(y)$. Since
+$y(k-f+y)-(l-y)(f-y)=(k+l)y-lf$, this proves the first statement. We have $W(y)=0$ for $y\le0$ and for $y>l$. So the sum of
+$W(y)-W(y+1)$ over all integers $y$ is $0$.
+
+(b) By (a) the sum is
+\[
+  W(a)-W(f-a+1)=kl\biggl(\binom{l-1}{a-1}\binom{k-1}{f-a}-\binom{l-1}{f-a}\binom{k-1}{a-1}\biggr).
+\]
+If $f-a>l-1$, then the second product is $0$. Otherwise the claim is that the quotient
+$\binom{k-1}n/\binom{l-1}n=\prod_{j=0}^{n-1}\frac{k-1-j}{l-1-j}$ is at least as large for $n=f-a$ as for $n=a-1$. This is true, because
+$a-1<f-a\le l-1$ and all factors are larger than $1$.
+\end{proof}
+
+\section{The end of the proof}\label{sec:end}
+
+\begin{proposition}\label{prop:positive}
+We have $\Sigma_f\ge0$ for all $s,r>0$ and all $f$ with $1\le f\le i-1$.
+\end{proposition}
+
+\begin{proof}
+For $y\in R$ let $\mu(y)=\min\{y,f-y\}$. We first show that $\mu(y)\in R$ and
+\begin{equation}\label{eq:star}
+  (iy-lf)\,\Gamma(y)\ge(iy-lf)\,\Gamma(\mu(y)).
+\end{equation}
+Both are clear if $y\le f/2$. Let $y>f/2$. Then $f-y<y$, and $f-y\ge\max\{0,f-k\}$ because $y\le f$ and $y\le l<k$. So
+$\mu(y)=f-y\in R$, and Lemma~\ref{lem:compare} for $f-y$ and $y$ gives $\Gamma(f-y)\le\Gamma(y)$. Moreover $iy-lf>0$, because $y>f/2$ and
+$i>2l$. This proves \eqref{eq:star}.
+
+Let $y_0$ be the smallest element of $R$, and let $a_1$ be the largest value of $\mu$ on $R$. If $y_0<a\le a_1$, then $a-1$ and $a$ are
+in $R$, and $(a-1)+a<f$ because $a\le f/2$. So $\Gamma(a-1)\le\Gamma(a)$ by Lemma~\ref{lem:compare}. Hence
+\[
+  \Gamma(\mu(y))=\Gamma(y_0)+\sum_{y_0<a\le\mu(y)}\bigl(\Gamma(a)-\Gamma(a-1)\bigr)
+\]
+is a constant plus a sum of nonnegative terms, and the term for $a$ occurs if and only if $a\le y\le f-a$. By \eqref{eq:star} and
+Lemma~\ref{lem:weights}(a) we get
+\[
+  \Sigma_f\ge\sum_{y\in R}w(y)\,(iy-lf)\,\Gamma(\mu(y))
+  =\sum_{a=y_0+1}^{a_1}\bigl(\Gamma(a)-\Gamma(a-1)\bigr)\sum_{y=a}^{f-a}w(y)\,(iy-lf),
+\]
+and the inner sums are not negative by Lemma~\ref{lem:weights}(b).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{The inequality.} If $l=0$, then $A$ wins for certain under both rules. Let $l\ge1$. If $c=1$ or $m\ge i(c-1)$, then under capped
+delegation all voters have the same number of votes in the end, and $A$ wins for certain. In all other cases the expectation in
+\eqref{eq:integral} is the sum of $\omega^f(1-\omega)^{i-f}\,\Sigma_f$ over $1\le f\le i-1$, which is not negative by
+Proposition~\ref{prop:positive}. So $G_c(k,l,m)\ge G(k,l,m)$.
+
+\smallskip
+\emph{Equality.} Suppose that one of the conditions in \eqref{eq:strict} is violated. If $l=0$ or $m<k-l$, then $A$ wins for certain
+under both rules. If $m<c$, then no voter is full before the last vote is handed over, and both rules are the same. Now let
+$2(c-1)>m+k-l$. We use the same drawings for both rules; with the cap, a full voter who is drawn is passed over. So the results can
+differ only if a full voter is drawn. Let $v$ be the first one. At this time $v$ has got $c-1$ delegated votes under both rules, so in
+the end the other voters have got at most $m-c+1$ of them. If $v\in T$, then $T$ has at least $l+c-1$ votes in the end and $S$ has at
+most $k+m-c+1$, which is less, and $B$ wins under both rules. If $v\in S$, then $S$ has at least $k+c-1$ votes and $T$ has at most
+$l+m-c+1$, which is less, and $A$ wins under both rules.
+
+\smallskip
+\emph{Strict inequality.} Suppose that all conditions in \eqref{eq:strict} hold. If $c=1$ or $m\ge i(c-1)$, then $G_c(k,l,m)=1$. But
+$G(k,l,m)<1$, because it can happen that all $m$ free votes go to $T$, and then $B$ has $l+m\ge k$ votes. In all other cases it is
+enough to show $\Sigma_1>0$ for all $s,r>0$. For $f=1$ we have $R=\{0,1\}$, $w(0)=k$ and $w(1)=l$, so that
+$\Sigma_1=kl\,(\Gamma(1)-\Gamma(0))$. The proof of Lemma~\ref{lem:compare} for $y=0$ and $z=1$ uses $X=Q_{l-1}+Z_{lr}$,
+$Y=Q_{k-1}+Z_{kr}$, $U=q$ and $M=c$. For integers $\alpha\ge\beta$ let
+\[
+  \delta(\alpha,\beta)=\PP(X=\beta)\,\PP(Y=\alpha)-\PP(X=\alpha)\,\PP(Y=\beta).
+\]
+This is not negative, since $X\preceq Y$. By the proof of Lemma~\ref{lem:exchange}, $\Gamma(1)-\Gamma(0)$ is the sum over
+$u=1,\dots,c-1$ of $\PP(q=u)$ times
+\begin{equation}\label{eq:delta}
+\begin{aligned}
+  &\delta(h-u,h-c)&&\text{if }N=2h,\\
+  &\tfrac12\bigl(\delta(h+1-u,h-c)+\delta(h-u,h+1-c)\bigr)&&\text{if }N=2h+1.
+\end{aligned}
+\end{equation}
+
+We claim that $\delta(\alpha,\beta)>0$ if $\alpha>\beta$, $\alpha\ge k-1$ and $\beta\ge l-1$. The variable $Y$ is distributed like
+$X+V$, where $V=Q_{k-l}+Z_{(k-l)r}$ is independent of $X$. So
+\[
+  \delta(\alpha,\beta)=\sum_j\PP(V=j)\bigl(\PP(X=\beta)\,\PP(X=\alpha-j)-\PP(X=\alpha)\,\PP(X=\beta-j)\bigr),
+\]
+and no summand is negative, because $X$ is log-concave and $V\ge0$. The values of $X$ are all integers from $l-1$ on, and the values
+of $V$ are all integers from $k-l$ on. So the summand for $j=\alpha-l+1$ is positive: $j$ is a value of $V$, both $\beta$ and
+$\alpha-j=l-1$ are values of $X$, and $\beta-j$ is smaller than $l-1$. This proves the claim.
+
+Now we find a positive term in \eqref{eq:delta} for $u=1$. Remember that $N=k+l+m-1$ and $c\ge2$. If $N=2h$, then $m+k-l$ is odd, so
+\eqref{eq:strict} gives $m\ge k-l+1$ and $m+k-l\ge2c-1$. Hence $h\ge k$ and $h\ge c+l-1$, and $\delta(h-1,h-c)>0$ by the claim. Let
+$N=2h+1$. Then $m+k-l$ is even. If $m+k-l\ge2c$, then $h\ge k-1$ and $h\ge c+l-1$, and $\delta(h,h-c)>0$ by the claim. If
+$m+k-l=2c-2$, then $h=c+l-2$, and $m\ge c$ gives $k-l\le c-2$. So $c\ge3$, $h-1\ge k-1$, $h+1-c=l-1$ and $h-1>h+1-c$, and
+$\delta(h-1,h+1-c)>0$ by the claim.
+\end{proof}
+
+\section{Smaller caps, and open questions}\label{sec:open}
+
+\subsection*{Is a smaller cap always at least as good for the majority?}
+Theorem~\ref{thm:main} compares a cap with no cap. It is natural to ask whether $G_c(k,l,m)$ can never increase with $c$ if $k>l$. In
+Table~\ref{tab:three} this is so. By Lemma~\ref{lem:poisson}(a) we have for $m<i(c-1)$
+\[
+  1-G_c(k,l,m)=\int_0^\infty\EE\bigl[(i-f)\,\eta;\ |\xi(s)|=m\bigr]\,ds,
+\]
+where $f$ is the number of full voters and $\eta$ is $1$, $\frac12$ or $0$ if $B$ has more votes than $A$, the same number or fewer.
+This is easy to compute, because the voters are independent. A numerical evaluation for all $k>l\ge1$ with $k+l\le30$, all $m\le90$
+and all caps gave no counterexample, and the programs of Section~\ref{sec:programs} found none for small numbers in exact arithmetic.
+We do not have a proof. The argument in Section~\ref{sec:onevote} uses that the later votes are free and do not depend on the
+receivers of the earlier ones.
+
+\subsection*{The number of delegators}
+For a Poisson number of voters with mean $n$, the authors of \cite{GMS} also conjecture that $P(p,m)$ first decreases and then
+increases if $m$ grows \cite[Section 6]{GMS}. For small $n$ this is not true, because it matters whether the total number of votes is
+even or odd. For $n=1$ and $p=0.6$, for example, the probabilities for $m=0,1,2,3,4$ are $0.567195$, $0.565652$, $0.566060$, $0.565760$
+and $0.566062$. For which $n$ and $p$ is it true?
+
+\section{Programs}\label{sec:programs}
+
+Two Python programs accompany this paper as ancillary files. They need no other packages and run for less than a minute each. Except
+for the rounded numbers in Table~\ref{tab:poisson} and in Section~\ref{sec:open} they use exact fractions. The program
+\file{verify.py} knows only the rules and follows them through all possible courses. For all $k>l$ with $k+l\le8$, all $m\le10$ and all
+caps it checks Theorem~\ref{thm:main}, including the condition \eqref{eq:strict}, and that $G_c(k,l,m)$ does not increase with $c$. It
+also checks Corollary~\ref{cor:random} for eleven distributions $F$, Proposition~\ref{prop:simple}, and the two tables. The program
+\file{second\_check.py} shares no code with the first one. It does not distinguish the voters and counts subsets instead. In this way
+it checks the same statements on $G_c(k,l,m)$ for up to $9$ voters and $16$ delegated votes and for $10$ and $11$ voters and $12$
+delegated votes. It also tests \eqref{eq:integral}, the lemmas and Proposition~\ref{prop:positive} for many choices of the parameters. No
+computation is used in the proofs.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full
+responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{GMS}
+H. Gersbach, A. Mamageishvili, and M. Schneider, Vote delegation with unknown preferences, preprint, version 3, 23 October 2021
+(versions 1 and 2 have other titles). \href{https://arxiv.org/abs/2102.08835v3}{arXiv:2102.08835v3}.
+
+\bibitem{GMSmarble}
+H. Gersbach, A. Mamageishvili, and M. Schneider, On the impact of vote delegation, in: \emph{Mathematical Research for Blockchain
+Economy (MARBLE 2022)}, Lecture Notes in Operations Research, Springer, Cham, 2023, 47-57.
+\href{https://doi.org/10.1007/978-3-031-18679-0_3}{doi:10.1007/978-3-031-18679-0\_3}.
+
+\bibitem{GSS}
+H. Gersbach, M. Schneider, and P. Shahkar, Effects of vote delegation in blockchains: who wins?, preprint, 2024.
+\href{https://arxiv.org/abs/2408.05410}{arXiv:2408.05410}.
+
+\bibitem{Holst}
+L. Holst, On birthday, collectors', occupancy and other classical urn problems, \emph{Internat. Statist. Rev.} \textbf{54} (1986),
+15-27. \href{https://doi.org/10.2307/1403255}{doi:10.2307/1403255}.
+
+\bibitem{Karlin}
+S. Karlin, \emph{Total Positivity}, Volume I, Stanford University Press, Stanford, CA, 1968.
+
+\bibitem{Schneider}
+M. Schneider, \emph{Vote Delegation and Staking on Blockchains}, doctoral thesis, ETH Zurich, 2023.
+\href{https://doi.org/10.3929/ethz-b-000622102}{doi:10.3929/ethz-b-000622102}.
+
+\bibitem{SS}
+M. Shaked and J. G. Shanthikumar, \emph{Stochastic Orders}, Springer Series in Statistics, Springer, New York, 2007.
+\href{https://doi.org/10.1007/978-0-387-34675-5}{doi:10.1007/978-0-387-34675-5}.
+
+\end{thebibliography}
+
+\end{document}
