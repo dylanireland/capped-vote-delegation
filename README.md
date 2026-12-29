@@ -70,7 +70,7 @@ paper.
     python3 second_check.py
 
 This takes a few seconds more. It shares no code with the first program, counts in another way, goes up to 11
-voters and 16 votes, and tests the steps of the proof. Both programs run on GitHub after every change.
+voters and 16 votes, and tests the steps of the proof.
 
 The programs only cover small cases. That the statement holds for all numbers rests on the proof, which does
 not use them.
