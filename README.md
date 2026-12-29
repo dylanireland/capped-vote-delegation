@@ -7,6 +7,8 @@ A. Mamageishvili and M. Schneider studied a simple model of this [1]. They conje
 number of votes that one voter can collect is good for the majority. The paper in this repository,
 [paper.tex](paper.tex), proves the conjecture.
 
+The paper is on Hexagon: [hexagon:2612.10478](https://hexagonmath.org/2612.10478).
+
 ## The rules
 
 Some voters decide between two alternatives, A and B. Everybody begins with one vote. Then m more votes are
